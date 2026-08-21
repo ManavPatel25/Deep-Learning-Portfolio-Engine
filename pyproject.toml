@@ -1,0 +1,13 @@
+[project]
+name = "alphaforge"
+version = "0.1.0"
+description = "Deep learning quant research and portfolio optimization engine."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
