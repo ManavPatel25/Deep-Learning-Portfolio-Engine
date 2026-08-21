@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Data and generated outputs
+data/raw/*
+data/processed/*
+reports/generated/*
+outputs/*
+
+# Keep folder structure
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!reports/generated/.gitkeep
+
+# Notebooks
+.ipynb_checkpoints/
+
+# System files
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
