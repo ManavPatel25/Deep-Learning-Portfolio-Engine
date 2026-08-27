@@ -59,4 +59,25 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## NVIDIA NIM / Nemotron
+
+AlphaForge can call a hosted Nemotron model through NVIDIA's OpenAI-compatible NIM API.
+Set the API key in the VS Code terminal before running Python:
+
+```powershell
+$env:NIM_API_KEY = "your-nvidia-api-key"
+```
+
+Then use the client from Python:
+
+```python
+from deepalpha.models.nim import NimClient
+
+client = NimClient()
+answer = client.chat("Summarize the latest portfolio risk signals.")
+print(answer)
+```
+
+Optional settings are `NIM_MODEL` and `NIM_BASE_URL`.
+
 The first working pipeline will be added in Week 1.
