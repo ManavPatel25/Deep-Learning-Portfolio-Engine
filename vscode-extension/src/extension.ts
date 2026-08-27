@@ -5,8 +5,15 @@ const apiKeySecret = 'alphaforge.nimApiKey';
 
 type ChatResponse = { choices?: Array<{ message?: { content?: string } }> };
 
+function getChatCompletionsUrl(baseUrl: string): URL {
+	const parsed = new URL(baseUrl);
+	if (parsed.pathname === '' || parsed.pathname === '/') parsed.pathname = '/v1/';
+	else if (!parsed.pathname.endsWith('/')) parsed.pathname += '/';
+	return new URL('chat/completions', parsed);
+}
+
 function postChatCompletion(baseUrl: string, apiKey: string, model: string, prompt: string): Promise<string> {
-	const url = new URL('/chat/completions', baseUrl);
+	const url = getChatCompletionsUrl(baseUrl);
 	const body = JSON.stringify({ model, messages: [{ role: 'user', content: ['Return only the complete replacement contents of the file.', 'Do not use Markdown fences or explanations.', prompt].join('\n\n') }], temperature: 0.2, max_tokens: 4096 });
 	return new Promise((resolve, reject) => {
 		const request = https.request(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body), Authorization: `Bearer ${apiKey}` } }, response => {

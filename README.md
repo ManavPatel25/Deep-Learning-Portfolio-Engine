@@ -80,4 +80,60 @@ print(answer)
 
 Optional settings are `NIM_MODEL` and `NIM_BASE_URL`.
 
+To have Nemotron propose a complete replacement for one file, review the returned
+text first, then call the same method with `apply=True`:
+
+```python
+from deepalpha.models.nim import NimClient
+
+client = NimClient()
+replacement = client.edit_file(
+	"data/raw/dataextract.py",
+	"Add a function that loads a CSV with pandas and returns a DataFrame.",
+)
+print(replacement)
+
+# After reviewing the preview:
+client.edit_file(
+	"data/raw/dataextract.py",
+	"Add a function that loads a CSV with pandas and returns a DataFrame.",
+	apply=True,
+)
+```
+
+Edits are restricted to the workspace root. Rotate any API key that has been
+shared in chat or shell history.
+
+To download raw market data from Yahoo Finance and save it locally:
+
+```python
+from deepalpha.data.loader import download_market_data
+
+data = download_market_data(
+	tickers=["AAPL", "MSFT"],
+	start="2020-01-01",
+	end="2025-01-01",
+	output_path="data/raw/prices.csv",
+)
+print(data.head())
+```
+
+For holiday-aware preprocessing, pass an exchange calendar such as `XNYS`:
+
+```python
+from deepalpha.data.loader import preprocess_market_data, save_market_data
+
+clean, audit = preprocess_market_data(
+	data,
+	required_columns=["date", "open", "high", "low", "close", "volume"],
+	expected_frequency="D",
+	remove_non_trading_days=True,
+	exchange_calendar="XNYS",
+)
+save_market_data(clean, "data/processed/prices.csv")
+```
+
+Downloaded files under `data/raw/` and `data/processed/` are ignored by Git;
+`.gitkeep` preserves those directories.
+
 The first working pipeline will be added in Week 1.
