@@ -59,51 +59,6 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## NVIDIA NIM / Nemotron
-
-The engine can call a hosted Nemotron model through NVIDIA's OpenAI-compatible NIM API.
-Set the API key in the VS Code terminal before running Python:
-
-```powershell
-$env:NIM_API_KEY = "your-nvidia-api-key"
-```
-
-Then use the client from Python:
-
-```python
-from deep_learning_portfolio_engine.models.nim import NimClient
-
-client = NimClient()
-answer = client.chat("Summarize the latest portfolio risk signals.")
-print(answer)
-```
-
-Optional settings are `NIM_MODEL` and `NIM_BASE_URL`.
-
-To have Nemotron propose a complete replacement for one file, review the returned
-text first, then call the same method with `apply=True`:
-
-```python
-from deep_learning_portfolio_engine.models.nim import NimClient
-
-client = NimClient()
-replacement = client.edit_file(
-	"data/raw/dataextract.py",
-	"Add a function that loads a CSV with pandas and returns a DataFrame.",
-)
-print(replacement)
-
-# After reviewing the preview:
-client.edit_file(
-	"data/raw/dataextract.py",
-	"Add a function that loads a CSV with pandas and returns a DataFrame.",
-	apply=True,
-)
-```
-
-Edits are restricted to the workspace root. Rotate any API key that has been
-shared in chat or shell history.
-
 To download raw market data from Yahoo Finance and save it locally:
 
 ```python
