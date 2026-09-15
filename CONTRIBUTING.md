@@ -1,6 +1,6 @@
-# Contributing to AlphaForge
+# Contributing to Deep Learning Portfolio Engine
 
-AlphaForge is built by two project partners. The goal is to keep `main` stable while allowing both people to work independently.
+Deep Learning Portfolio Engine is designed to keep `main` stable while allowing independent work.
 
 ## Branch Strategy
 
@@ -70,6 +70,6 @@ These roles are flexible. Both partners can edit any part of the project when ne
 - Do not commit large raw datasets.
 - Do not commit virtual environments.
 - Do not use future data in features or targets.
-- Keep notebooks for experiments, but move reusable logic into the `deepalpha/` package.
+- Keep notebooks for experiments, but move reusable logic into the `deep_learning_portfolio_engine/` package.
 - Prefer simple, explainable baselines before advanced deep learning.
 - Every result in the report should be reproducible from the code.

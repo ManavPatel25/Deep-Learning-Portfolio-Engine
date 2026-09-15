@@ -1,7 +1,7 @@
 import * as https from 'https';
 import * as vscode from 'vscode';
 
-const apiKeySecret = 'alphaforge.nimApiKey';
+const apiKeySecret = 'deep-learning-portfolio-engine.nimApiKey';
 
 type ChatResponse = { choices?: Array<{ message?: { content?: string } }> };
 
@@ -37,14 +37,14 @@ function postChatCompletion(baseUrl: string, apiKey: string, model: string, prom
 
 export function activate(context: vscode.ExtensionContext) {
 	context.subscriptions.push(
-		vscode.commands.registerCommand('alphaforge-nemotron.setApiKey', async () => {
+		vscode.commands.registerCommand('deep-learning-portfolio-engine-nemotron.setApiKey', async () => {
 			const apiKey = await vscode.window.showInputBox({ prompt: 'Enter your NVIDIA NIM API key', password: true, ignoreFocusOut: true });
 			if (apiKey) {
 				await context.secrets.store(apiKeySecret, apiKey);
 				vscode.window.showInformationMessage('NVIDIA NIM API key saved securely.');
 			}
 		}),
-		vscode.commands.registerCommand('alphaforge-nemotron.editActiveFile', async () => {
+		vscode.commands.registerCommand('deep-learning-portfolio-engine-nemotron.editActiveFile', async () => {
 			const editor = vscode.window.activeTextEditor;
 			if (!editor) return void vscode.window.showErrorMessage('Open a file before asking Nemotron to edit it.');
 			const request = await vscode.window.showInputBox({ prompt: `What should Nemotron change in ${editor.document.fileName}?` });
@@ -52,7 +52,7 @@ export function activate(context: vscode.ExtensionContext) {
 			const apiKey = await context.secrets.get(apiKeySecret);
 			if (!apiKey) return void vscode.window.showErrorMessage('Set your NVIDIA NIM API key first.');
 			try {
-				const configuration = vscode.workspace.getConfiguration('alphaforgeNemotron');
+				const configuration = vscode.workspace.getConfiguration('deepLearningPortfolioEngineNemotron');
 				const proposed = await postChatCompletion(
 					configuration.get('baseUrl', 'https://integrate.api.nvidia.com/v1'), apiKey,
 					configuration.get('model', 'nvidia/llama-3.1-nemotron-ultra-253b-v1'),

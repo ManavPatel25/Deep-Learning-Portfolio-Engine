@@ -1,6 +1,6 @@
 {
-  "name": "alphaforge-nemotron",
-  "displayName": "AlphaForge Nemotron",
+  "name": "deep-learning-portfolio-engine-nemotron",
+  "displayName": "Deep Learning Portfolio Engine Nemotron",
   "description": "Use hosted NVIDIA Nemotron to review and propose workspace file changes.",
   "version": "0.0.1",
   "engines": {
@@ -10,30 +10,30 @@
     "Other"
   ],
   "activationEvents": [
-    "onCommand:alphaforge-nemotron.editActiveFile",
-    "onCommand:alphaforge-nemotron.setApiKey"
+    "onCommand:deep-learning-portfolio-engine-nemotron.editActiveFile",
+    "onCommand:deep-learning-portfolio-engine-nemotron.setApiKey"
   ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "alphaforge-nemotron.editActiveFile",
-        "title": "AlphaForge: Ask Nemotron to Edit Active File"
+        "command": "deep-learning-portfolio-engine-nemotron.editActiveFile",
+        "title": "Deep Learning Portfolio Engine: Ask Nemotron to Edit Active File"
       },
       {
-        "command": "alphaforge-nemotron.setApiKey",
-        "title": "AlphaForge: Set NVIDIA NIM API Key"
+        "command": "deep-learning-portfolio-engine-nemotron.setApiKey",
+        "title": "Deep Learning Portfolio Engine: Set NVIDIA NIM API Key"
       }
     ],
     "configuration": {
-      "title": "AlphaForge Nemotron",
+      "title": "Deep Learning Portfolio Engine Nemotron",
       "properties": {
-        "alphaforgeNemotron.model": {
+        "deepLearningPortfolioEngineNemotron.model": {
           "type": "string",
           "default": "nvidia/llama-3.1-nemotron-ultra-253b-v1",
           "description": "Exact NVIDIA NIM model ID available to your account."
         },
-        "alphaforgeNemotron.baseUrl": {
+        "deepLearningPortfolioEngineNemotron.baseUrl": {
           "type": "string",
           "default": "https://integrate.api.nvidia.com/v1",
           "description": "OpenAI-compatible NVIDIA NIM base URL."

@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from deepalpha.data.loader import (
+from deep_learning_portfolio_engine.data.loader import (
     download_corporate_actions,
     load_market_data,
     preprocess_market_data,
@@ -265,7 +265,7 @@ def test_download_corporate_actions(monkeypatch):
         def history(self, **kwargs):
             return history
 
-    monkeypatch.setattr("deepalpha.data.loader.yf.Ticker", FakeTicker)
+    monkeypatch.setattr("deep_learning_portfolio_engine.data.loader.yf.Ticker", FakeTicker)
     result = download_corporate_actions("aapl", "2024-01-01", "2024-01-03")
 
     assert list(result.columns) == ["date", "ticker", "dividends", "stock_splits"]

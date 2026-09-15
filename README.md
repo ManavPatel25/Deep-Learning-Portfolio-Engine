@@ -1,8 +1,8 @@
-# AlphaForge
+# Deep Learning Portfolio Engine
 
-**AlphaForge: A Deep Learning Quant Research and Portfolio Optimization Engine**
+**Deep Learning Portfolio Engine: A Deep Learning Quant Research and Portfolio Optimization Engine**
 
-AlphaForge is a college minor project built as a serious quantitative research platform. It will download market data, engineer trading factors, train machine learning and deep learning models, construct portfolios, backtest strategies, and report risk-adjusted performance.
+Deep Learning Portfolio Engine is a quantitative research platform. It downloads market data, engineers trading factors, trains machine learning and deep learning models, constructs portfolios, backtests strategies, and reports risk-adjusted performance.
 
 ## Project Goal
 
@@ -61,7 +61,7 @@ pip install -r requirements.txt
 
 ## NVIDIA NIM / Nemotron
 
-AlphaForge can call a hosted Nemotron model through NVIDIA's OpenAI-compatible NIM API.
+The engine can call a hosted Nemotron model through NVIDIA's OpenAI-compatible NIM API.
 Set the API key in the VS Code terminal before running Python:
 
 ```powershell
@@ -71,7 +71,7 @@ $env:NIM_API_KEY = "your-nvidia-api-key"
 Then use the client from Python:
 
 ```python
-from deepalpha.models.nim import NimClient
+from deep_learning_portfolio_engine.models.nim import NimClient
 
 client = NimClient()
 answer = client.chat("Summarize the latest portfolio risk signals.")
@@ -84,7 +84,7 @@ To have Nemotron propose a complete replacement for one file, review the returne
 text first, then call the same method with `apply=True`:
 
 ```python
-from deepalpha.models.nim import NimClient
+from deep_learning_portfolio_engine.models.nim import NimClient
 
 client = NimClient()
 replacement = client.edit_file(
@@ -107,7 +107,7 @@ shared in chat or shell history.
 To download raw market data from Yahoo Finance and save it locally:
 
 ```python
-from deepalpha.data.loader import download_market_data
+from deep_learning_portfolio_engine.data.loader import download_market_data
 
 data = download_market_data(
 	tickers=["AAPL", "MSFT"],
@@ -121,7 +121,7 @@ print(data.head())
 For holiday-aware preprocessing, pass an exchange calendar such as `XNYS`:
 
 ```python
-from deepalpha.data.loader import preprocess_market_data, save_market_data
+from deep_learning_portfolio_engine.data.loader import preprocess_market_data, save_market_data
 
 clean, audit = preprocess_market_data(
 	data,
