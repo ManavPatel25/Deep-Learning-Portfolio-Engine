@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report something broken in AlphaForge
+about: Report something broken in Deep Learning Portfolio Engine
 title: "[Bug] "
 labels: bug
 assignees: ""

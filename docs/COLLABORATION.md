@@ -1,4 +1,4 @@
-# AlphaForge Collaboration Guide
+# Deep Learning Portfolio Engine Collaboration Guide
 
 This project is designed for two partners working together.
 

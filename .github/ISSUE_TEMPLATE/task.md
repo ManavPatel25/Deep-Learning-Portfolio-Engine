@@ -1,6 +1,6 @@
 ---
 name: Project Task
-about: Track an AlphaForge project task
+about: Track a Deep Learning Portfolio Engine project task
 title: "[Task] "
 labels: task
 assignees: ""

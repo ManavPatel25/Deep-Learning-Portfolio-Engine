@@ -1,5 +1,5 @@
 [project]
-name = "alphaforge"
+name = "deep-learning-portfolio-engine"
 version = "0.1.0"
 description = "Deep learning quant research and portfolio optimization engine."
 readme = "README.md"
