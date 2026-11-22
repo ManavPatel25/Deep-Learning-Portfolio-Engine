@@ -354,6 +354,7 @@ def download_market_data(
     end: str | None = None,
     output_path: PathLike | None = None,
 ) -> pd.DataFrame:
+    """Download daily Yahoo Finance prices; ``end=None`` requests latest available data."""
     if isinstance(tickers, str):
         ticker_list = [tickers]
     else:
@@ -405,7 +406,7 @@ def download_market_data(
                 ticker_data.columns = [
                     _normalize_column_name(str(col)) for col in ticker_data.columns
                 ]
-                ticker_data["ticker"] = ticker
+                ticker_data["ticker"] = str(ticker).strip().upper()
                 frames.append(ticker_data)
             if not frames:
                 raise ValueError("Downloaded data contains no valid ticker columns")
@@ -422,6 +423,8 @@ def download_market_data(
     if date_col != "date":
         raw = raw.drop(columns=[date_col])
 
+    if "ticker" not in raw and len(ticker_list) == 1:
+        raw["ticker"] = str(ticker_list[0]).strip().upper()
     raw = raw.sort_values("date").reset_index(drop=True)
 
     if output_path is not None:

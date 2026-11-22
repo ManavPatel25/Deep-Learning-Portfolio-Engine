@@ -3,6 +3,7 @@ import pytest
 
 from deep_learning_portfolio_engine.data.loader import (
     download_corporate_actions,
+    download_market_data,
     load_market_data,
     preprocess_market_data,
     save_market_data,
@@ -272,6 +273,35 @@ def test_download_corporate_actions(monkeypatch):
     assert result["ticker"].eq("AAPL").all()
     assert result["dividends"].sum() == 0.25
     assert result["stock_splits"].sum() == 2.0
+
+
+def test_download_market_data_defaults_to_latest_and_labels_single_ticker(monkeypatch):
+    observed = {}
+
+    def fake_download(**kwargs):
+        observed.update(kwargs)
+        prices = pd.DataFrame(
+            {
+                "Open": [10.0, 11.0],
+                "High": [11.0, 12.0],
+                "Low": [9.0, 10.0],
+                "Close": [10.5, 11.5],
+                "Volume": [100, 120],
+            },
+            index=pd.DatetimeIndex(
+                pd.to_datetime(["2026-11-19", "2026-11-20"]),
+                name="Date",
+            ),
+        )
+        return prices
+
+    monkeypatch.setattr("deep_learning_portfolio_engine.data.loader.yf.download", fake_download)
+
+    result = download_market_data("aapl", start="2026-01-01")
+
+    assert observed["end"] is None
+    assert result["ticker"].eq("AAPL").all()
+    assert result["date"].max() == pd.Timestamp("2026-11-20")
 
 
 def test_validate_temporal_split_accepts_ordered_data():
